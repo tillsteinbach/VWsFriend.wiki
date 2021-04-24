@@ -1,1 +1,2 @@
-## Why can't I make changes to the dashboards in Grafana?
+## Why can't I make changes to the dashboards in Grafana? Why do I get the error: "Cannot save provisioned dashboard"
+The dashboards are updated with every update of VWsFriend. To not loose your changes the appropriate way to adapt VWsFriend is to use "Save dashboard as..." and safe a copy of the dashboard. This way your changes will persist on your copy while VWsFriend dashboards are evolving.
