@@ -9,7 +9,7 @@ If you successfully installed VWsFriend on a special platform (e.g. a Raspberry 
 * Rename the container name if you want, then click **Advanced Settings**
 * Advanced tab : Check **Enable auto-restart**
 * Network tab : Check **Use the same network as Docker Host**
-* Environment tab : Enter your We Connect user name in WECONNECT_USER, your password in WECONNECT_PASSWORD, and to activate HomeKit, enter --with-homekit in ADDITIONAL_PARAMETERS
+* Environment tab : Enter your We Connect user name in WECONNECT_USER, your password in WECONNECT_PASSWORD, and to activate HomeKit, enter **--with-homekit** in ADDITIONAL_PARAMETERS
 * Click **Apply**
 * Click **Next** check the summary, then click **Apply**. The container should start.
 * Go to http://your_nas_ip:4000, you should be able to see your car data
