@@ -3,7 +3,7 @@ If you successfully installed VWsFriend on a special platform (e.g. a Raspberry 
 
 # Install on Synology Docker
 
-* Launch docker on your NAS, go to Registry. Search for vwsfriend and select the container
+* Launch docker on your NAS, go to **Registry**. Search for **vwsfriend** and select the container
 * Choose Tag **latest**
 * Go to Image, select the container, click **Launch**
 * Rename the container name if you want, then click **Advanced Settings**
