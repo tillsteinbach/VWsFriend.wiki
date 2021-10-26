@@ -12,10 +12,10 @@ If you successfully installed VWsFriend on a special platform (e.g. a Raspberry 
 * Environment tab : Enter your We Connect user name in WECONNECT_USER, your password in WECONNECT_PASSWORD, and to activate HomeKit, enter **--with-homekit** in ADDITIONAL_PARAMETERS
 * Click **Apply** to close the advanced settings window
 * Click **Next** check the summary, then click **Apply**. The container should start.
-* Go to http://your_nas_ip:4000, you should be able to see your car data
+* Go to **http://your_nas_ip:4000**, you should be able to see your car data
 
 If you want to use HomeKit, click on HomeKit tab, then scan the QR code from the Home App.
-You can see a tutorial video (in french) here : https://youtu.be/ZYS58LdQ9mQ
+You can see a tutorial video (in french) of the full install here : https://youtu.be/ZYS58LdQ9mQ
 
 
 
