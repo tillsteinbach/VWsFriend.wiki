@@ -19,6 +19,8 @@ You can see a tutorial video (in french) of the full install here : [https://you
 
 # Install without Docker
 
+Tested with openSuse TW
+
 * You need:
   - python 3.8
   - grafana (best > 8.0)
