@@ -75,7 +75,10 @@ host    all             all             ::1/128                 md5
   - `state-timeline` is not working (introduced with Grafana 8.X)
   - picture of the car is not working
     
-
+- When you upgrade you have to:
+  - `pip install vwsfriend --upgrade`
+  - copy again `./dashboards/` to `/var/lib/grafana/dashboards/`
+  - check if new plugins are necessary
 
   
 
