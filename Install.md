@@ -17,6 +17,72 @@ If you successfully installed VWsFriend on a special platform (e.g. a Raspberry 
 If you want to use HomeKit, click on HomeKit tab, then scan the QR code from the Home App.
 You can see a tutorial video (in french) of the full install here : [https://youtu.be/ZYS58LdQ9mQ](https://youtu.be/ZYS58LdQ9mQ)
 
+# Install without Docker
+
+* You need:
+  - python 3.8
+  - grafana (best > 8.0)
+  - postgresql
+
+* Install VWsFriend:
+  - `pip install vwsfriend`
+  - you might use `pip3` or `pip3.8` if you have multiple python versions
+
+* Test VWsFriend
+  - `vwsfriend -vv -u user -p password`
+  - open browser on `http://127.0.0.1:4000`
+
+* Configure postgresql
+  - Start postgresql: `systemctl start postgresql.service` 
+  - Login to postgresql as admin: `sudo -u postgres psql`
+  - `create user vwsfriend with encrypted password '<password>';`
+  - `create database vwsfriend;`
+  - `grant all privileges on database vwsfriend to vwsfriend;`
+  - `exit`
+  - Modify `/var/lib/pgsql/data/pg_hba.conf` (this is only quick and dirty)
+  - comment out all access rules
+  - add: 
+```
+local   vwfriends       vwfriends                               md5
+host    all             all             127.0.0.1/32            md5
+host    all             all             ::1/128                 md5
+```
+  - restart pregresql: `systemctl restart postgresql.service`
+  - test access: `psql -h localhost -U vwsfriend vwsfriend` as user
+  - start VWsFriend: `vwsfriend --with-database --with-abrp -vv --database-url postgresql://vwsfriend:<password>@127.0.0.1/vwsfriend`
+  - check if vwsfriend can connect to the database and create the corresponding tables
+
+* Configure Grafana:
+  - Install required plugins 
+  - `wget` zip file and unzip it in `/var/lib/grafana/plugins`
+  - You need:
+     * pr0ps-trackmap-panel
+     * panodata-map-panel
+     * natel-plotly-panel
+  - check user rights: `chgrp -R grafana *`, `chown -R grafana *`
+  - copy from this repo `./config/grafana/provisioning/` to `/etc/grafana/provisioning/`
+  - copy from this repo `./dashboards/` to `/var/lib/grafana/dashboards/`
+  - check user rights
+  - modify `/etc/grafana/provisioning/datasources/vwsfriend.yml` the fields `database`, `user`, `password`, `url`
+  - check paths in `/etc/grafana/provisioning/dashboards/vwsfriend.yml` (e.g., `grafana-static` -> `grafana` for some distributions)
+  - start grafana with `systemctl start grafana-server.service`
+  - open browser on `http://127.0.0.1:3000`
+  - login with `admin/admin`
+
+- Limitations for Grafana 7.5.x
+  - `state-timeline` is not working (introduced with Grafana 8.X)
+  - picture of the car is not working
+    
+
+
+  
+
+
+  
+
+
+
+
 
 
 
