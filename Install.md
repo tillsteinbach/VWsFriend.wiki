@@ -1,7 +1,7 @@
 If you successfully installed VWsFriend on a special platform (e.g. a Raspberry or a Synology NAS) I would be happy if you share a documentation.
 
 
-# Install on Synology Docker (Native Synology UI, no docker-compose)
+# HomeKit only Install on Synology Docker (Native Synology UI, no docker-compose) no Grafana
 
 * Launch docker on your NAS, go to **Registry**. Search for **vwsfriend** and select the container
 * Choose Tag **latest**
