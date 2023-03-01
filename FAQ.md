@@ -10,3 +10,11 @@ echo "deb http://deb.debian.org/debian buster-backports main" | sudo tee -a /etc
 sudo apt update
 sudo apt install -t buster-backports libseccomp2
 ```
+
+### VWsFriend is unable to connect to WeConnect, complains that "No user id provided"
+Errors like this on container startup:
+```
+vwsfriend_1   | 2023-03-01T10:35:05+0000:CRITICAL:vwsfriend_base:There was a problem when communicating with WeConnect. If this problem persists please open a bug report: No user id provided
+vwsfriend_vwsfriend_1 exited with code 0
+```
+...may be due expiry of your acceptance of the terms and conditions on myvolkswagen.net. This seems to happen occasionally for some users. Log in to [MyVolkswagen](https://myvolkswagen.net), go to Settings, then hit the Edit data button in the Volkswagen ID section. This should bring up a request for you to (re-)accept the terms and conditions.
