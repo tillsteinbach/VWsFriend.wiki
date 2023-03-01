@@ -88,7 +88,7 @@ This is an example of a config that will provide ample performance and reasonabl
 * Raspberry Pi 4 Model B 8Gb
 * 32 Gb SDHC or SDXC card (Go SDXC for decent boot times and overall performance)
 
-### Install the Operating System
+## Install the Operating System
 
 * Download the Raspberry Pi Imager app from https://www.raspberrypi.com/software/
 * On the main Imager screen, under Operating System, choose Raspberry Pi OS (other) > Raspberry Pi OS Lite (64 bit). Alternatively, if you have a Pi 3, go for the 32 bit variant.
