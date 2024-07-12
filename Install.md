@@ -28,7 +28,7 @@ You can see a tutorial video (in french) of the full install here : [https://you
     - Create a Login User and Password and insert at every occurrence of \[VWsFriend-User\] and \[VWsFriend-Password\]
     - Prepare your WeConnect authentication data \[WeConnect-Email\] and \[WeConnect-Password\].
     - Note the IP of your Synology in the local network and insert at every occurrence of \[Synology-IP\]
-4. Go to 'image' and launch each container with following advanced settings:
+4. Go to 'image' and launch each container. Add following advanced settings to the defaults:
 	- postgres
 		- General Settings: Enable auto-restart
 		- Network: bridge
@@ -36,7 +36,6 @@ You can see a tutorial video (in french) of the full install here : [https://you
 		- Environment:
 			- POSTGRES_DB: vwsfriend
 			- POSTGRES_PASSWORD: \[DB-Password\]
-			- PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
 	- vwsfriend
 		- General Settings: Enable auto-restart
 		- Network: Use the same network as Docker Host
