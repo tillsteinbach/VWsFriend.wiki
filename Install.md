@@ -17,6 +17,60 @@ If you successfully installed VWsFriend on a special platform (e.g. a Raspberry 
 If you want to use HomeKit, click on HomeKit tab, then scan the QR code from the Home App.
 You can see a tutorial video (in french) of the full install here : [https://youtu.be/ZYS58LdQ9mQ](https://youtu.be/ZYS58LdQ9mQ)
 
+# Synology Docker with Grafana and Postgres (native Synology UI, no docker-compose)
+1. Install Docker from Synology Package Center
+2. Open Docker and install three containers from the registry:
+    - postgres:latest
+    - tillsteinbach/vwsfriend:latest
+    - tillsteinbach/vwsfriend-grafana:latest
+3. Prepare credentials
+    - Create a DB-Password and insert at every occurrence of \[DB-Password\]
+    - Create a Login User and Password and insert at every occurrence of \[VWsFriend-User\] and \[VWsFriend-Password\]
+    - Prepare your WeConnect authentication data \[WeConnect-Email\] and \[WeConnect-Password\].
+    - Note the IP of your Synology in the local network and insert at every occurrence of \[Synology-IP\]
+4. Go to 'image' and launch each container with following advanced settings:
+	- postgres
+		- General Settings: Enable auto-restart
+		- Network: bridge
+		- Port Settings: Local Port: 5433 / Container Port: 5432 / Type TCP
+		- Environment:
+			- POSTGRES_DB: vwsfriend
+			- POSTGRES_PASSWORD: \[DB-Password\]
+			- PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
+	- vwsfriend
+		- General Settings: Enable auto-restart
+		- Network: Use the same network as Docker Host
+		- Environment:
+			- DB_PASSWORD: \[DB-Password\]
+			- DB_USER: postgres
+			- VWSFRIEND_USERNAME: \[VWsFriend-User\]
+			- VWSFRIEND_PASSWORD: \[VWsFriend-Password\]
+			- VWSFRIEND_PORT: 4000
+			- WECONNECT_USER: \[WeConnect-Email\]
+			- WECONNECT_PASSWORD: \[WeConnect-Password\]
+			- WECONNECT_INTERVAL: 120
+			- ADDITIONAL_PARAMETERS: --with-homekit --with-database
+			- DATABASE_URL: postgresql://postgres:\[DB-Password\]@\[Synology-IP\]:5433/vwsfriend
+	- vwsfriend-grafana
+		- General Settings: Enable auto-restart
+		- Network: Use the same network as Docker Host
+		- Port Settings: Local Port: Auto / Container Port: 3000 / Type TCP
+		- Environment:
+			- GF_SECURITY_ADMIN_USER: \[VWsFriend-User\]
+			- GF_SECURITY_ADMIN_PASSWORD: \[VWsFriend-Password\]
+			- DB_USER: postgres
+			- DB_PASSWORD: \[DB-Password\]
+			- VWSFRIEND_USERNAME: \[VWsFriend-User\]
+			- VWSFRIEND_PASSWORD: \[VWsFriend-Password\]
+			- VWSFRIEND_HOSTNAME: localhost
+			- VWSFRIEND_PORT: 4000
+			- DB_HOSTNAME: \[Synology-IP\]
+			- DB_PORT: 5433
+			- DB_NAME: vwsfriend
+5. Start all containers.
+6. Visit http://\[Synology-IP\]:4000 and log in using \[VWsFriend-User\] and \[VWsFriend-Password\]
+
+
 # Install without Docker
 
 Tested with openSuse TW
