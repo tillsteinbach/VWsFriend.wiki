@@ -18,3 +18,7 @@ vwsfriend_1   | 2023-03-01T10:35:05+0000:CRITICAL:vwsfriend_base:There was a pro
 vwsfriend_vwsfriend_1 exited with code 0
 ```
 ...may be due expiry of your acceptance of the terms and conditions on myvolkswagen.net. This seems to happen occasionally for some users. Log in to [MyVolkswagen](https://myvolkswagen.net), go to Settings, then hit the Edit data button in the Volkswagen ID section. This should bring up a request for you to (re-)accept the terms and conditions.
+
+### Your are not able to connect to the Webfrontend http://ip-address:4000/ and the Grafana Statistics on http://ip-address:4000/. Answer is always "webpage not found"
+* Try to access the Front end on the engine where the container is running on http://0.0.0.0:4000/
+* Check IP-Adress of your Raspi/Synology and check if your can get access to the frontend with the IP-Adress of your server. e.g. http://192.168.178.150:4000
