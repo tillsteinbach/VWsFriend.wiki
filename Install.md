@@ -204,7 +204,20 @@ sudo apt-get install docker-compose
 
 Your system should now be ready for installation of VWsFriend. Please head over to the [How to start](https://github.com/tillsteinbach/VWsFriend#how-to-start) section for instructions.
 
+## Sceduled Reboot
 
+Sometimes the raspberry or the containers are crashing, so it makes sense to frequently reboot the pi. 
+For sceduled tasks raspian offers the crontab function. 
+
+```
+sudo su
+sudo crontab -e
+```
+ad the folling line at the button of the crontab script (commands are listed at the bottom of the editor):
+```
+00 4 * * * sudo reboot
+```
+--> every day at 04:00 AM a reboot will be performed
 
 
 
